@@ -1,0 +1,6 @@
+{
+  "name": "Hola Mundo App",
+  "description": "Una aplicación sencilla que muestra un título de 'Hola Mundo'.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
