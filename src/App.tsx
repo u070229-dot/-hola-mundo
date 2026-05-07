@@ -34,20 +34,24 @@ export default function App() {
       try {
         // Simple eval-like logic but restricted to basic math
         // Clean formula to only allow numbers and basic operators
-        const cleanFormula = formula + calcValue;
-        if (!/^[\d+\-*/.]+$/.test(cleanFormula)) return;
+        const cleanFormula = (formula + calcValue).replace(/\s/g, "");
+        if (!/^[\d+\-*/.]+$/.test(cleanFormula)) {
+          console.warn("Invalid formula detected:", cleanFormula);
+          return;
+        }
         // eslint-disable-next-line no-eval
         const result = eval(cleanFormula);
         setCalcValue(String(result));
         setFormula("");
-      } catch {
+      } catch (error) {
+        console.error("Math error:", error);
         setCalcValue("Error");
       }
       return;
     }
 
     if (["+", "-", "*", "/"].includes(input)) {
-      setFormula(calcValue + " " + input + " ");
+      setFormula(prev => prev + calcValue + " " + input + " ");
       setCalcValue("0");
       return;
     }
